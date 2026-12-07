@@ -8,7 +8,7 @@ import (
 )
 
 // NewRouter membuat Gin engine dan mendaftarkan semua route.
-func NewRouter(health *HealthHandler, mahasiswa *MahasiswaHandler, dosen *DosenHandler) *gin.Engine {
+func NewRouter(health *HealthHandler, mahasiswa *MahasiswaHandler, dosen *DosenHandler, blok *BlokHandler) *gin.Engine {
 	r := gin.New()
 	r.Use(gin.Logger(), gin.Recovery(), middleware.ErrorHandler())
 
@@ -35,6 +35,14 @@ func NewRouter(health *HealthHandler, mahasiswa *MahasiswaHandler, dosen *DosenH
 	dsn.GET("/:id", dosen.Get)
 	dsn.PUT("/:id", dosen.Update)
 	dsn.DELETE("/:id", dosen.Delete)
+
+	// Blok + komponen penilaian (F-02).
+	blk := api.Group("/blok")
+	blk.GET("", blok.List)
+	blk.POST("", blok.Create)
+	blk.GET("/:id", blok.Get)
+	blk.PUT("/:id", blok.Update)
+	blk.DELETE("/:id", blok.Delete)
 
 	return r
 }
