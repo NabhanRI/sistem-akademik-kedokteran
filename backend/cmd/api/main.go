@@ -16,6 +16,8 @@ import (
 	"github.com/NabhanRI/sistem-akademik-kedokteran/backend/internal/config"
 	"github.com/NabhanRI/sistem-akademik-kedokteran/backend/internal/database"
 	"github.com/NabhanRI/sistem-akademik-kedokteran/backend/internal/handler"
+	"github.com/NabhanRI/sistem-akademik-kedokteran/backend/internal/repository"
+	"github.com/NabhanRI/sistem-akademik-kedokteran/backend/internal/service"
 )
 
 func main() {
@@ -62,7 +64,13 @@ func run() error {
 	}
 
 	healthHandler := handler.NewHealthHandler(sqlDB)
-	router := handler.NewRouter(healthHandler)
+
+	// Susun lapisan dari bawah ke atas: repository → service → handler.
+	mahasiswaRepo := repository.NewMahasiswaRepository(db)
+	mahasiswaService := service.NewMahasiswaService(mahasiswaRepo)
+	mahasiswaHandler := handler.NewMahasiswaHandler(mahasiswaService)
+
+	router := handler.NewRouter(healthHandler, mahasiswaHandler)
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.AppPort,
