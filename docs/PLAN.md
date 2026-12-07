@@ -112,12 +112,12 @@ Waktu di judul tiap fase di bawah adalah jadwal awal dan dibiarkan sebagai catat
 
 ## Fase 4 — Frontend L1 (Min 23.00–00.30, Sen 06.30–07.30) · F-07
 
-- [ ] `npm create vite@latest frontend -- --template react-ts`, install React Router, TanStack Query, axios, React Hook Form, Zod, Tailwind.
-- [ ] `src/api/client.ts` (axios), `components/` umum: Table, Pagination, LoadingState, ErrorState, EmptyState, ConfirmDialog.
-- [ ] `features/mahasiswa/`: halaman daftar (cari, filter, pagination) + form tambah/ubah + hapus.
-- [ ] `features/blok/`: halaman daftar + form dengan komponen dinamis (tambah/hapus baris, total bobot tampil langsung).
-- [ ] Tampilkan pesan error per field dari backend di form.
-- [ ] `frontend/Dockerfile` + tambahkan ke `docker-compose.yml`.
+- [x] `npm create vite@latest frontend -- --template react-ts`, install React Router, TanStack Query, axios, React Hook Form, Zod, Tailwind.
+- [x] `src/api/client.ts` (axios), `components/` umum: Table, Pagination, LoadingState, ErrorState, EmptyState, ConfirmDialog.
+- [x] `features/mahasiswa/`: halaman daftar (cari, filter, pagination) + form tambah/ubah + hapus.
+- [x] `features/blok/`: halaman daftar + form dengan komponen dinamis (tambah/hapus baris, total bobot tampil langsung).
+- [x] Tampilkan pesan error per field dari backend di form.
+- [x] `frontend/Dockerfile` + tambahkan ke `docker-compose.yml`.
 
 **Selesai jika:** `docker compose up` menjalankan ketiga service, CRUD Mahasiswa dan Blok jalan dari browser. **PR → main. L1 selesai.**
 
