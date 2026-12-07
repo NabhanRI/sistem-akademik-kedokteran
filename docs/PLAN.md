@@ -7,7 +7,7 @@ Acuan: `docs/PRD.md` (kode F-xx, KRS-xx, A-xx, K-xx merujuk ke sana)
 ## Prinsip kerja
 
 - **Target:** L1 + L2 selesai dan rapi. L3 dan L4 opsional: hanya dikerjakan jika lolos checkpoint L2 (lihat Revisi jadwal).
-- **Pembagian kerja:** Claude Code membuat plan dan memberi kode beserta penjelasan di chat; saya mereview lalu menuliskan sendiri semua kode. Claude Code membantu verifikasi dan menyiapkan pesan commit. Semua commit dan push saya jalankan sendiri.
+- **Pembagian kerja:** Claude Code membuat plan dan memberi kode beserta penjelasan di chat; saya mereview lalu menuliskan sendiri semua kode. Claude Code hanya boleh menjalankan pengecekan read-only (build, test, logs, SELECT, curl GET) dan menyiapkan pesan commit. Perintah yang mengubah state (commit, push, `docker compose up/restart/down`, migration, seed, perubahan data DB) saya jalankan sendiri, atau Claude Code minta izin dulu.
 - **Satu task, satu sesi Claude Code.** Claude Code membuat plan → saya review → baru dieksekusi. Tidak menyentuh file di luar task.
 - **Setiap task selesai = test/cek manual lulus + commit.** Setiap fase selesai = PR ke `main`.
 - **Mahasiswa dikerjakan pertama dan paling teliti.** Polanya (handler → service → repository, validasi, pagination, error) jadi template untuk Blok dan Dosen.
@@ -82,8 +82,8 @@ Waktu di judul tiap fase di bawah adalah jadwal awal dan dibiarkan sebagai catat
 - [x] `internal/config`: baca env ke struct `Config`.
 - [x] `internal/database`: koneksi GORM + jalankan migration saat start.
 - [x] `migrations/000001_init_schema.up/down.sql`: tabel L1–L2 (users, mahasiswa, dosen, blok, komponen_penilaian, blok_prasyarat, blok_dosen, periode_akademik, krs, refresh_tokens) lengkap dengan FK, CHECK, unique, indeks.
-- [ ] `seed/`: 1 admin, 2 dosen, ±15 mahasiswa (status campuran), ±6 blok dengan komponen + prasyarat, 1 periode aktif, beberapa KRS lama (lulus/tidak lulus) untuk menguji aturan.
-- [ ] `internal/apperror` + middleware error: format error JSON seragam (PRD › Rancangan API).
+- [x] `seed/`: 3 dosen, 15 mahasiswa (status campuran), 9 blok dengan komponen + prasyarat, 3 periode (1 aktif), 9 KRS skenario uji KRS-01..05. Akun login (termasuk admin) dipindah ke Fase 5.
+- [x] `internal/apperror` + middleware error: format error JSON seragam (PRD › Rancangan API).
 - [x] `GET /api/v1/health`.
 - [x] `backend/Dockerfile` + `docker-compose.yml` (service `db` + `backend`, healthcheck DB).
 
