@@ -91,12 +91,12 @@ Waktu di judul tiap fase di bawah adalah jadwal awal dan dibiarkan sebagai catat
 
 ## Fase 2 — CRUD Mahasiswa (Min 18.30–20.30) · F-01, F-04, F-05
 
-- [ ] `model/mahasiswa.go`, `dto/mahasiswa.go` (request + validasi: format NIM, email, status, angkatan).
-- [ ] `repository/mahasiswa_repository.go`: Create, FindByID, List (pagination + `q` + filter status/angkatan), Update, Delete. Semua menerima `ctx`.
-- [ ] `service/mahasiswa_service.go`: cek NIM/email duplikat → 409; tolak hapus jika sudah punya KRS → 409 (A-13).
-- [ ] `handler/mahasiswa_handler.go` + daftar route.
-- [ ] Unit test validasi NIM (valid, tahun salah, digit kurang).
-- [ ] Uji manual: semua endpoint dengan curl/Postman, termasuk kasus 400, 404, 409, 422.
+- [x] `model/mahasiswa.go`, `dto/mahasiswa.go` (request + validasi: format NIM, email, status, angkatan).
+- [x] `repository/mahasiswa_repository.go`: Create, FindByID, List (pagination + `q` + filter status/angkatan), Update, Delete. Semua menerima `ctx`.
+- [x] `service/mahasiswa_service.go`: cek NIM/email duplikat → 409; tolak hapus jika sudah punya KRS → 409 (A-13).
+- [x] `handler/mahasiswa_handler.go` + daftar route.
+- [x] Unit test validasi NIM (valid, tahun salah, digit kurang).
+- [x] Uji manual: semua endpoint dengan curl/Postman, termasuk kasus 400, 404, 409, 422.
 
 **Selesai jika:** semua endpoint Mahasiswa jalan dengan status code benar. **PR → main.**
 
