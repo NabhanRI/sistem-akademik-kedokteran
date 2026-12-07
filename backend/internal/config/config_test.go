@@ -1,6 +1,7 @@
 package config
 
 import (
+	"net/url"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -44,4 +45,21 @@ func TestDSN(t *testing.T) {
 	}
 
 	assert.Equal(t, "host=db port=5432 user=u password=p dbname=n sslmode=disable", cfg.DSN())
+}
+
+func TestDatabaseURL_EscapesPassword(t *testing.T) {
+	cfg := &Config{
+		DBHost: "db", DBPort: "5432", DBUser: "siakad",
+		DBPassword: "p@ss:w/rd", DBName: "siakad_fk", DBSSLMode: "disable",
+	}
+
+	u, err := url.Parse(cfg.DatabaseURL())
+	require.NoError(t, err)
+
+	password, _ := u.User.Password()
+	assert.Equal(t, "pgx5", u.Scheme)
+	assert.Equal(t, "p@ss:w/rd", password, "password dengan karakter khusus harus utuh")
+	assert.Equal(t, "db:5432", u.Host)
+	assert.Equal(t, "/siakad_fk", u.Path)
+	assert.Equal(t, "disable", u.Query().Get("sslmode"))
 }

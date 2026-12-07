@@ -51,6 +51,10 @@ func run() error {
 		}
 	}()
 
+	if err := database.RunMigrations(cfg); err != nil {
+		return err
+	}
+
 	healthHandler := handler.NewHealthHandler(sqlDB)
 	router := handler.NewRouter(healthHandler)
 

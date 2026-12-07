@@ -2,6 +2,8 @@ package config
 
 import (
 	"fmt"
+	"net"
+	"net/url"
 	"os"
 	"strings"
 )
@@ -54,6 +56,20 @@ func Load() (*Config, error) {
 
 func (c *Config) DSN() string {
 	return fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=%s", c.DBHost, c.DBPort, c.DBUser, c.DBPassword, c.DBName, c.DBSSLMode)
+}
+
+// DatabaseURL menyusun URL koneksi untuk golang-migrate (driver pgx v5).
+// Contoh: pgx5://siakad:rahasia@db:5432/siakad_fk?sslmode=disable
+// url.UserPassword meng-escape karakter khusus di password (mis. @ → %40).
+func (c *Config) DatabaseURL() string {
+	u := url.URL{
+		Scheme:   "pgx5",
+		User:     url.UserPassword(c.DBUser, c.DBPassword),
+		Host:     net.JoinHostPort(c.DBHost, c.DBPort),
+		Path:     "/" + c.DBName,
+		RawQuery: url.Values{"sslmode": {c.DBSSLMode}}.Encode(),
+	}
+	return u.String()
 }
 
 func getEnv(key, fallback string) string {
