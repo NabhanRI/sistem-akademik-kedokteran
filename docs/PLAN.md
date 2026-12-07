@@ -36,18 +36,18 @@ Acuan: `docs/PRD.md` (kode F-xx, KRS-xx, A-xx, K-xx merujuk ke sana)
 
 ## Fase 0 — Setup (Min 15.00–15.45)
 
-- [ ] Cek tools: `go version` (≥ 1.22), `docker --version` + `docker compose version`, `node -v` (≥ 20), `git --version`. Install yang belum ada.
-- [ ] Buat repo GitHub **public** `sistem-akademik-kedokteran`, clone ke lokal.
-- [ ] Buat folder `backend/`, `frontend/`, `docs/`.
-- [ ] Tambah `.gitignore` (`.env`, `node_modules/`, `dist/`, binary Go), `.env.example`, `README.md` (judul saja dulu).
-- [ ] Masukkan `docs/PRD.md`, `docs/PLAN.md`, `docs/AI-USAGE-LOG.md` (kerangka + entri pertama: diskusi PRD), `CLAUDE.md`.
-- [ ] Commit: `chore: inisialisasi repo, PRD, dan rencana kerja`, push ke `main`.
+- [x] Cek tools: `go version` (≥ 1.22), `docker --version` + `docker compose version`, `node -v` (≥ 20), `git --version`. Install yang belum ada.
+- [x] Buat repo GitHub **public** `sistem-akademik-kedokteran`, clone ke lokal.
+- [x] Buat folder `backend/`, `frontend/`, `docs/`.
+- [x] Tambah `.gitignore` (`.env`, `node_modules/`, `dist/`, binary Go), `.env.example`, `README.md` (judul saja dulu).
+- [x] Masukkan `docs/PRD.md`, `docs/PLAN.md`, `docs/AI-USAGE-LOG.md` (kerangka + entri pertama: diskusi PRD), `CLAUDE.md`.
+- [x] Commit: `chore: inisialisasi repo, PRD, dan rencana kerja`, push ke `main`.
 
 **Selesai jika:** repo public berisi kerangka + docs, semua tools jalan.
 
 ## Fase 1 — Fondasi backend (Min 15.45–17.45)
 
-- [ ] `go mod init`, install Gin, GORM, driver postgres, golang-migrate, validator, testify.
+- [x] `go mod init`, install Gin, GORM, driver postgres, golang-migrate, validator, testify.
 - [ ] `internal/config`: baca env ke struct `Config`.
 - [ ] `internal/database`: koneksi GORM + jalankan migration saat start.
 - [ ] `migrations/000001_init_schema.up/down.sql`: tabel L1–L2 (users, mahasiswa, dosen, blok, komponen_penilaian, blok_prasyarat, blok_dosen, periode_akademik, krs, refresh_tokens) lengkap dengan FK, CHECK, unique, indeks.

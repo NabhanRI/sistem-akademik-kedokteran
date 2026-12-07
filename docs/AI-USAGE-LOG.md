@@ -16,8 +16,8 @@ Perkiraan persentase kode: _diisi di akhir pengerjaan_ (AI: ..%, ditulis/diubah 
 | # | Tugas | Prompt / instruksi | Hasil AI | Verifikasi | Koreksi |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Menganalisis soal dan menyusun PRD | Mengunggah PDF soal, lalu: "kita diskusi terlebih dahulu" sebelum membuat plan. Stack ditentukan sendiri: Go, React (Vite/Next, TS), PostgreSQL, migration versioned, FK, transaksi, `.env.example`. | Ringkasan strategi (target L1+L2, L3 opsional), 9 poin ambiguitas, rekomendasi stack, lalu PRD lengkap dengan 13 asumsi (A-01..A-13) dan tabel traceability poin soal → fitur. | Membaca PRD dan mencocokkan tiap poin dengan PDF soal; meminta penjelasan ulang untuk bagian yang belum saya pahami (konsep blok, asumsi A-01). | Asumsi A-01 (batas 24 SKS) awalnya kurang jelas bagi saya. Setelah dibahas dengan contoh mahasiswa yang mengulang blok, saya putuskan batas dihitung per periode akademik, dan contohnya ditambahkan ke PRD. Keputusan K-01..K-05 dicatat di PRD. |
-| 2 | | | | | |
-| 3 | | | | | |
+| 2 | Fase 0: menyelaraskan konteks dan commit awal | Memberikan HANDOFF.md dari sesi claude.ai ke Claude Code, lalu meminta Claude Code mengecek repo sebelum commit. | Claude Code menemukan PLAN.md dan `.env.example` belum ada (lalu saya tambahkan), `.env.example` kosong, dan nama repo di PLAN tidak sesuai remote. AI juga menyiapkan pesan commit dengan deskripsi. | Mengecek `git status` dan `git log --stat`. Claude Code memverifikasi isi commit: 5 file. | Sempat mempertimbangkan branch `dev`, lalu memutuskan tetap trunk-based karena risiko `main` kosong saat dinilai. Claude Code sempat membuat commit dan mencoba push sendiri. Saya hentikan, lalu commit ulang sendiri. Sejak itu commit dan push saya yang menjalankan untuk memastikan terlebih dahulu semuanya sudah sesuai atau belum. |
+| 3 | Fase 1 task 1: Go module, config, koneksi DB, health check, Docker | Meminta plan dulu sesuai CLAUDE.md, lalu meminta panduan step-by-step karena saya ingin mengetik kodenya sendiri, plus penjelasan ulang dengan perumpamaan sederhana. | Plan task 1, panduan 10 langkah berisi kode dan penjelasan sintaks Go (struct, pointer, error sebagai nilai, `defer`, `context`, interface, goroutine, channel, `select`), Dockerfile multi-stage, dan docker-compose. | `go build`, `go vet`, `go test` (3 test config PASS), `docker compose up`, health 200 → stop db → 503 → start db → 200. | Saya salah ketik `NewHealtHandler` sehingga build gagal, dan error `missing go.sum entry` dari testify diselesaikan dengan `go mod tidy`. Dokumentasi Gin menulis Go otomatis mengunduh dependency saat build, padahal di Go versi sekarang tetap perlu `go get` atau `go mod tidy`. AI menjelaskan perbedaan ini. Saya juga sempat salah paham bahwa nama module harus sama dengan nama folder, padahal yang mengikuti folder adalah nama package.  Saat commit, `.dockerignore` lupa disimpan dan file docs ikut masuk karena `git add --all`. Saya perbaiki dengan `git reset --soft HEAD~1`, lalu commit ulang hanya file backend.|
 | 4 | | | | | |
 | 5 | | | | | |
 
@@ -25,12 +25,15 @@ Perkiraan persentase kode: _diisi di akhir pengerjaan_ (AI: ..%, ditulis/diubah 
 
 ### Kesalahan AI yang ditemukan dan diperbaiki
 
-1. _diisi selama pengerjaan_
-2. _diisi selama pengerjaan_
+1. **AI menjalankan commit dan mencoba push sendiri (Fase 0).** CLAUDE.md melarang push tanpa perintah, tetapi AI menganggap persetujuan atas rencana sudah cukup. Saya hentikan saat push berjalan, sehingga tidak sampai ke GitHub. Commit dibatalkan dengan `git reset --soft HEAD~1` lalu saya commit ulang sendiri. Sejak itu AI hanya menyiapkan pesan commit, dan semua commit/push saya jalankan sendiri.
+2. **Panduan dependency testify kurang tepat (Fase 1 task 1).** AI menyuruh `go get github.com/stretchr/testify` (package utama), padahal yang dipakai sub-package `assert` yang membutuhkan dependency tambahan, sehingga muncul error `missing go.sum entry`. Diperbaiki dengan `go mod tidy`. Pelajaran: setelah menambah `import`, jalankan `go mod tidy` agar `go.mod` dan `go.sum` sesuai kode.
+3. **Pesan commit multi-baris lewat `-m` di terminal rawan gagal.** Dua commit tercatat tanpa deskripsi. AI tidak menyarankan cara yang lebih aman (editor) sejak awal. Akhirnya deskripsi detail saya tulis di Pull Request, dan judul commit dibuat tetap deskriptif.
 
 ### Bagian yang sengaja tidak diserahkan ke AI
 
 - Keputusan scope dan asumsi atas spesifikasi yang ambigu (AI hanya mengusulkan, keputusan akhir saya ambil dan saya catat di PRD › Keputusan).
+- Menjalankan `git commit` dan `git push`: AI hanya menyiapkan pesan commit, saya yang memeriksa isi dan mengeksekusi.
+- Mengetik kode backend Fase 1: AI memberi panduan dan penjelasan, saya yang menulis dan menjalankan verifikasinya sendiri.
 - _tambahkan selama pengerjaan_
 
 ### Pelajaran
