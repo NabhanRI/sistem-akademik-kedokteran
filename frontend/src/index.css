@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/*
+  Token visual. Palet dari pewarnaan histologi H&E:
+  hematoksilin (indigo) dan eosin (merah muda).
+*/
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+
+  --color-slide: #f6f5fa;
+  --color-ink: #1e1b33;
+  --color-ink-soft: #5b5873;
+  --color-line: #dedbea;
+  --color-row-hover: #ebeaf1;
+  --color-hema: #3d3b8e;
+  --color-hema-dark: #2d2b6b;
+  --color-hema-soft: #e9e8f6;
+  --color-eosin: #e9a8bc;
+  --color-eosin-soft: #fbeef2;
+  --color-ok: #2f7d5b;
+  --color-ok-soft: #e3f2ea;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe9e7;
+
+  --radius-ui: 6px;
+}
+
+body {
+  @apply text-ink antialiased;
+  font-family: var(--font-sans);
+  background-color: var(--color-slide);
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235b5873' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background-image: none;
+    padding-right: 0.75rem;
+    cursor: pointer;
+  }
+
+  select::picker-icon {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235b5873' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E")
+      center / 1rem no-repeat;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    select::picker-icon {
+      transition: rotate 0.15s;
+    }
+  }
+
+  select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  ::picker(select) {
+    margin-top: 4px;
+    padding: 4px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-ui);
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(30 27 51 / 0.12);
+  }
+
+  option {
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    text-transform: capitalize;
+    cursor: pointer;
+  }
+
+  option:hover,
+  option:focus-visible {
+    background: var(--color-row-hover);
+    outline: none;
+  }
+
+  option:checked {
+    background: var(--color-hema-soft);
+    color: var(--color-hema);
+    font-weight: 600;
+  }
+
+  option::checkmark {
+    display: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-hema);
+  outline-offset: 2px;
+}
