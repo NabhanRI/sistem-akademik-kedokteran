@@ -47,14 +47,16 @@ func isForeignKeyViolation(err error) bool {
 	return errors.As(err, &pgErr) && pgErr.Code == pgForeignKeyViolation
 }
 
-// translateWriteError menerjemahkan error dari INSERT/UPDATE.
-// Unique violation yang dikenal → *DuplicateError (nanti jadi 409),
-// selain itu dibungkus dengan konteks supaya mudah dilacak di log.
-func translateWriteError(err error, uniqueFields map[string]string, entitas string) error {
+// translateWriteError mengubah pelanggaran UNIQUE menjadi DuplicateError
+// dengan nama field (→ 409); error lain dibungkus dengan op supaya mudah dilacak.
+// uniqueFields: peta nama constraint Postgres → nama field JSON.
+func translateWriteError(err error, uniqueFields map[string]string, op string) error {
 	if constraint, ok := uniqueViolationConstraint(err); ok {
-		if field, ok := uniqueFields[constraint]; ok {
-			return &DuplicateError{Field: field}
+		field, known := uniqueFields[constraint]
+		if !known {
+			field = constraint
 		}
+		return &DuplicateError{Field: field}
 	}
-	return fmt.Errorf("simpan %s: %w", entitas, err)
+	return fmt.Errorf("%s: %w", op, err)
 }

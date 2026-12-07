@@ -32,7 +32,7 @@ func NewMahasiswaRepository(db *gorm.DB) *MahasiswaRepository {
 // m.CreatedAt terisi otomatis oleh GORM.
 func (r *MahasiswaRepository) Create(ctx context.Context, m *model.Mahasiswa) error {
 	if err := r.db.WithContext(ctx).Create(m).Error; err != nil {
-		return translateMahasiswaWriteError(err, "simpan mahasiswa")
+		return translateWriteError(err, mahasiswaUniqueFields, "simpan mahasiswa")
 	}
 	return nil
 }
@@ -89,7 +89,7 @@ func (r *MahasiswaRepository) Update(ctx context.Context, m *model.Mahasiswa) er
 		Select("nim", "nama", "email", "angkatan", "status", "updated_at").
 		Updates(m)
 	if res.Error != nil {
-		return translateMahasiswaWriteError(res.Error, "ubah mahasiswa")
+		return translateWriteError(res.Error, mahasiswaUniqueFields, "ubah mahasiswa")
 	}
 	if res.RowsAffected == 0 {
 		return ErrNotFound
@@ -111,19 +111,6 @@ func (r *MahasiswaRepository) Delete(ctx context.Context, id int64) error {
 		return ErrNotFound
 	}
 	return nil
-}
-
-// translateMahasiswaWriteError mengubah pelanggaran UNIQUE menjadi
-// DuplicateError dengan nama field; error lain dibungkus apa adanya.
-func translateMahasiswaWriteError(err error, op string) error {
-	if constraint, ok := uniqueViolationConstraint(err); ok {
-		field, known := mahasiswaUniqueFields[constraint]
-		if !known {
-			field = constraint
-		}
-		return &DuplicateError{Field: field}
-	}
-	return fmt.Errorf("%s: %w", op, err)
 }
 
 // likeEscaper membuat %, _, dan \ dari input user dibaca sebagai huruf biasa,

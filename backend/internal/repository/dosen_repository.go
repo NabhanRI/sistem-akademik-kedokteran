@@ -28,7 +28,7 @@ func NewDosenRepository(db *gorm.DB) *DosenRepository {
 
 func (r *DosenRepository) Create(ctx context.Context, d *model.Dosen) error {
 	if err := r.db.WithContext(ctx).Create(d).Error; err != nil {
-		return translateWriteError(err, dosenUniqueFields, "dosen")
+		return translateWriteError(err, dosenUniqueFields, "simpan dosen")
 	}
 	return nil
 }
@@ -73,7 +73,7 @@ func (r *DosenRepository) Update(ctx context.Context, d *model.Dosen) error {
 		Select("nidn", "nama", "email", "updated_at").
 		Updates(d)
 	if res.Error != nil {
-		return translateWriteError(res.Error, dosenUniqueFields, "dosen")
+		return translateWriteError(res.Error, dosenUniqueFields, "ubah dosen")
 	}
 	if res.RowsAffected == 0 {
 		return ErrNotFound
