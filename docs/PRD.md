@@ -4,9 +4,9 @@ Tanggal: 6 Desember 2026 · Penulis: Nabhan
 
 ## Ringkasan dan tujuan
 
-Produk ini adalah modul akademik (SIAKAD) untuk Program Studi Kedokteran UDINUS: backend Go, frontend React + TypeScript, database PostgreSQL, dijalankan dengan satu perintah `docker compose up`. Dibangun sebagai jawaban tes kemampuan programmer, dengan deadline **Senin, 7 Desember 2026, 17.30 WIB** (3×24 jam sejak Jumat 17.30).
+Produk ini adalah modul akademik (SIAKAD) untuk Program Studi Kedokteran UDINUS: backend Go, frontend React + TypeScript, database PostgreSQL, dijalankan dengan satu perintah `docker compose up`. Dibangun sebagai jawaban tes kemampuan programmer, dengan deadline **Senin, 7 Desember 2026, 24.00 WIB** (semula tertulis 17.30, dikoreksi Senin siang; target aman 23.30).
 
-**Target:** Level 1 dan Level 2 selesai dengan rapi dan ber-test. Level 3 dikerjakan jika waktu tersisa. Level 4 sengaja tidak dikerjakan.
+**Target:** Level 1 dan Level 2 selesai dengan rapi dan ber-test. Level 3 dan Level 4 opsional karena keterbatasan waktu: dikerjakan hanya jika checkpoint L2 di PLAN lolos dan masih tersisa minimal 3 jam sebelum Fase 8 dokumentasi.
 
 **Alasan target:** penilaian lebih menghargai kualitas daripada jumlah level (kedalaman level hanya 5%). Kebenaran aturan bisnis (25%) dan kualitas kode Go (20%) adalah bobot terbesar. Pengembang baru mengenal Go, dan semua kode harus bisa dia jelaskan sendiri.
 
@@ -258,7 +258,7 @@ Setiap poin soal untuk L1–L3 dan ketentuan wajib sudah terpetakan ke fitur PRD
 
 ## Deliverable dan dokumentasi
 
-Repository GitHub public harus dikirim sebelum Senin 17.30. Commit setelah itu tidak dinilai.
+Repository GitHub public harus dikirim sebelum Senin 24.00 (target 23.30). Commit setelah itu tidak dinilai.
 
 ```
 /backend            Go: cmd/, internal/{handler,service,repository,model,middleware}, migrations/
