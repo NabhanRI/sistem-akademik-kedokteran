@@ -102,11 +102,11 @@ Waktu di judul tiap fase di bawah adalah jadwal awal dan dibiarkan sebagai catat
 
 ## Fase 3 — CRUD Blok + Dosen (Min 21.00–23.00) · F-02, F-03
 
-- [ ] Blok + komponen penilaian: simpan/ubah dalam **satu transaksi**; validasi total bobot = 100, jenis tidak dobel, nilai minimum default (60, OSCE 70).
-- [ ] Prasyarat (tidak boleh diri sendiri) dan dosen pengampu di request Blok.
-- [ ] Filter blok per semester, pencarian kode/nama.
-- [ ] CRUD Dosen (mengikuti template Mahasiswa).
-- [ ] Unit test validasi bobot (tepat 100, kurang, lebih, jenis dobel).
+- [x] Blok + komponen penilaian: simpan/ubah dalam **satu transaksi**; validasi total bobot = 100, jenis tidak dobel, nilai minimum default (60, OSCE 70).
+- [x] Prasyarat (tidak boleh diri sendiri) dan dosen pengampu di request Blok.
+- [x] Filter blok per semester, pencarian kode/nama.
+- [x] CRUD Dosen (mengikuti template Mahasiswa).
+- [x] Unit test validasi bobot (tepat 100, kurang, lebih, jenis dobel).
 
 **Selesai jika:** blok dengan komponen tersimpan utuh atau gagal utuh. **PR → main.**
 

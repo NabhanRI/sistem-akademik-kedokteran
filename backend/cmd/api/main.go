@@ -70,7 +70,15 @@ func run() error {
 	mahasiswaService := service.NewMahasiswaService(mahasiswaRepo)
 	mahasiswaHandler := handler.NewMahasiswaHandler(mahasiswaService)
 
-	router := handler.NewRouter(healthHandler, mahasiswaHandler)
+	dosenRepo := repository.NewDosenRepository(db)
+	dosenService := service.NewDosenService(dosenRepo)
+	dosenHandler := handler.NewDosenHandler(dosenService)
+
+	blokRepo := repository.NewBlokRepository(db)
+	blokService := service.NewBlokService(blokRepo)
+	blokHandler := handler.NewBlokHandler(blokService)
+
+	router := handler.NewRouter(healthHandler, mahasiswaHandler, dosenHandler, blokHandler)
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.AppPort,

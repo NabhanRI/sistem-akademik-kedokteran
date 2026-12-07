@@ -10,8 +10,9 @@ import (
 // Error umum yang dikembalikan repository.
 // Service yang menerjemahkannya ke status HTTP (404, 409, ...).
 var (
-	ErrNotFound = errors.New("data tidak ditemukan")
-	ErrInUse    = errors.New("data masih dipakai oleh data lain")
+	ErrNotFound    = errors.New("data tidak ditemukan")
+	ErrInUse       = errors.New("data masih dipakai oleh data lain")
+	ErrIsPrasyarat = errors.New("blok masih menjadi prasyarat blok lain")
 )
 
 // DuplicateError berarti ada nilai yang melanggar constraint UNIQUE.
@@ -45,4 +46,28 @@ func uniqueViolationConstraint(err error) (string, bool) {
 func isForeignKeyViolation(err error) bool {
 	var pgErr *pgconn.PgError
 	return errors.As(err, &pgErr) && pgErr.Code == pgForeignKeyViolation
+}
+
+// foreignKeyConstraint mengembalikan nama constraint FK yang dilanggar,
+// supaya pemanggil bisa membedakan "dipakai KRS" dan "jadi prasyarat".
+func foreignKeyConstraint(err error) (string, bool) {
+	var pgErr *pgconn.PgError
+	if errors.As(err, &pgErr) && pgErr.Code == pgForeignKeyViolation {
+		return pgErr.ConstraintName, true
+	}
+	return "", false
+}
+
+// translateWriteError mengubah pelanggaran UNIQUE menjadi DuplicateError
+// dengan nama field (→ 409); error lain dibungkus dengan op supaya mudah dilacak.
+// uniqueFields: peta nama constraint Postgres → nama field JSON.
+func translateWriteError(err error, uniqueFields map[string]string, op string) error {
+	if constraint, ok := uniqueViolationConstraint(err); ok {
+		field, known := uniqueFields[constraint]
+		if !known {
+			field = constraint
+		}
+		return &DuplicateError{Field: field}
+	}
+	return fmt.Errorf("%s: %w", op, err)
 }
