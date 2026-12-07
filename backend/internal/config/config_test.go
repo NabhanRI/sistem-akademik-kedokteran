@@ -15,6 +15,7 @@ func TestLoad_Success(t *testing.T) {
 	t.Setenv("DB_NAME", "siakad_fk")
 	t.Setenv("APP_PORT", "")
 	t.Setenv("DB_PORT", "")
+	t.Setenv("SEED_DATA", "")
 
 	cfg, err := Load()
 
@@ -23,6 +24,7 @@ func TestLoad_Success(t *testing.T) {
 	assert.Equal(t, "8080", cfg.AppPort, "APP_PORT kosong harus pakai default")
 	assert.Equal(t, "5432", cfg.DBPort, "DB_PORT kosong harus pakai default")
 	assert.Equal(t, "disable", cfg.DBSSLMode)
+	assert.True(t, cfg.SeedData, "SEED_DATA kosong harus default true")
 }
 
 func TestLoad_MissingRequired(t *testing.T) {

@@ -55,6 +55,12 @@ func run() error {
 		return err
 	}
 
+	if cfg.SeedData {
+		if err := database.Seed(ctx, db); err != nil {
+			return err
+		}
+	}
+
 	healthHandler := handler.NewHealthHandler(sqlDB)
 	router := handler.NewRouter(healthHandler)
 

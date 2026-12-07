@@ -17,6 +17,7 @@ type Config struct {
 	DBPassword string
 	DBName     string
 	DBSSLMode  string
+	SeedData   bool
 }
 
 func Load() (*Config, error) {
@@ -29,6 +30,7 @@ func Load() (*Config, error) {
 		DBPassword: os.Getenv("DB_PASSWORD"),
 		DBName:     os.Getenv("DB_NAME"),
 		DBSSLMode:  getEnv("DB_SSLMODE", "disable"),
+		SeedData:   getEnv("SEED_DATA", "true") == "true",
 	}
 
 	required := []struct {
