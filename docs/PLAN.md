@@ -1,18 +1,49 @@
 # PLAN — Rencana Eksekusi Sistem Akademik FK UDINUS
 
-Dibuat: Minggu, 6 Desember 2026, 15.00 WIB · Deadline: **Senin, 7 Desember 2026, 17.30 WIB**
+Dibuat: Minggu, 6 Desember 2026, 15.00 WIB · Direvisi: Senin, 7 Desember 2026, 13.30 WIB
+Deadline: **Senin, 7 Desember 2026, 24.00 WIB** · Target aman (semua PR merge, link terkirim): **23.30 WIB**
 Acuan: `docs/PRD.md` (kode F-xx, KRS-xx, A-xx, K-xx merujuk ke sana)
 
 ## Prinsip kerja
 
-- **Target:** L1 + L2 selesai dan rapi. L3 hanya jika lolos *checkpoint* Senin 12.00. L4 tidak dikerjakan.
+- **Target:** L1 + L2 selesai dan rapi. L3 dan L4 opsional: hanya dikerjakan jika lolos checkpoint L2 (lihat Revisi jadwal).
+- **Pembagian kerja:** Claude Code membuat plan dan memberi kode beserta penjelasan di chat; saya mereview lalu menuliskan sendiri semua kode. Claude Code membantu verifikasi dan menyiapkan pesan commit. Semua commit dan push saya jalankan sendiri.
 - **Satu task, satu sesi Claude Code.** Claude Code membuat plan → saya review → baru dieksekusi. Tidak menyentuh file di luar task.
 - **Setiap task selesai = test/cek manual lulus + commit.** Setiap fase selesai = PR ke `main`.
 - **Mahasiswa dikerjakan pertama dan paling teliti.** Polanya (handler → service → repository, validasi, pagination, error) jadi template untuk Blok dan Dosen.
 - **AI-USAGE-LOG diisi setiap selesai task**, minimal 1 baris. Jangan ditunda ke akhir.
 - **Commit setiap 30–60 menit.** Format `tipe(scope): deskripsi`, tambah `(AI-assisted)` bila dibantu AI.
 
-## Jadwal
+## Revisi jadwal (Senin 13.30)
+
+Fase 1 molor dari rencana (seharusnya selesai Minggu 17.45), karena kode Fase 1 saya tulis sendiri sambil belajar sintaks Go. Deadline ternyata Senin **24.00**, bukan 17.30. Jadwal sisa disusun ulang: backend L1 + L2 dikerjakan dulu (aturan KRS punya bobot nilai terbesar), baru frontend. Target aman 23.30. Jika terlambat, potong sesuai "Urutan pemotongan" di bawah.
+
+| Waktu | Fase | Branch | Hasil |
+| --- | --- | --- | --- |
+| Sen 13.30–14.15 | 1. Fondasi backend: task 3 seed + apperror | `chore/project-setup` | Data dummy, format error seragam, **PR → main** |
+| Sen 14.15–15.15 | 2. CRUD Mahasiswa | `feat/l1-mahasiswa` | Template pola berlapis |
+| Sen 15.15–16.15 | 3. CRUD Blok + Dosen | `feat/l1-blok-dosen` | Transaksi, bobot 100 |
+| Sen 16.15–16.45 | Makan | | |
+| Sen 16.45–17.45 | 5. Auth backend | `feat/l2-auth` | JWT, role, kepemilikan data |
+| Sen 17.45–19.15 | 6. KRS + unit test | `feat/l2-krs` | KRS-01..05, ≥ 8 test |
+| Sen 19.15–20.30 | 4. Frontend L1 | `feat/l1-frontend` | Halaman Mahasiswa + Blok, **L1 selesai** |
+| Sen 20.30–21.00 | Makan | | |
+| Sen 21.00–22.00 | 7. Frontend L2 | `feat/l2-frontend` | Login, guard, halaman KRS, **L2 selesai** |
+| Sen 22.00–23.00 | 8. Dokumentasi | `docs/final` | README, ARSITEKTUR, ERD, API, AI log |
+| Sen 23.00–23.30 | 9. Uji clean clone + **Freeze** | `main` | Semua PR merge, repo public, link terkirim |
+| Sen 23.30–24.00 | Buffer darurat | | Hanya perbaikan kritis |
+| Sen 24.00 | Deadline | | Tidak ada commit lagi |
+
+**Checkpoint L2 (pengganti checkpoint L3 lama):**
+
+- **Syarat lolos:** Fase 1–7 sudah merge ke `main` (L1 + L2 termasuk frontend), `go test ./...` hijau, dan tes manual lulus: login dengan 3 akun demo, menu sesuai role, KRS diterima dan ditolak sesuai KRS-01..05 dari browser.
+- **Lolos dan masih tersisa ≥ 3 jam sebelum 22.00** (artinya checkpoint lolos paling lambat 19.00) → lanjut ke level berikutnya: L3 backend dulu (F-14, F-15, F-16, F-19), di branch `feat/l3-penilaian`.
+- **Tidak lolos atau waktu < 3 jam** → L3 dan L4 dilewati, alasannya ditulis di README.
+- **Apa pun hasilnya,** Fase 8 dokumentasi mulai paling lambat 22.00, dan freeze 23.00–23.30.
+
+Waktu di judul tiap fase di bawah adalah jadwal awal dan dibiarkan sebagai catatan.
+
+## Jadwal awal (Minggu 15.00, sudah tidak berlaku)
 
 | Waktu | Fase | Branch | Hasil |
 | --- | --- | --- | --- |
@@ -48,13 +79,13 @@ Acuan: `docs/PRD.md` (kode F-xx, KRS-xx, A-xx, K-xx merujuk ke sana)
 ## Fase 1 — Fondasi backend (Min 15.45–17.45)
 
 - [x] `go mod init`, install Gin, GORM, driver postgres, golang-migrate, validator, testify.
-- [ ] `internal/config`: baca env ke struct `Config`.
-- [ ] `internal/database`: koneksi GORM + jalankan migration saat start.
-- [ ] `migrations/000001_init_schema.up/down.sql`: tabel L1–L2 (users, mahasiswa, dosen, blok, komponen_penilaian, blok_prasyarat, blok_dosen, periode_akademik, krs, refresh_tokens) lengkap dengan FK, CHECK, unique, indeks.
+- [x] `internal/config`: baca env ke struct `Config`.
+- [x] `internal/database`: koneksi GORM + jalankan migration saat start.
+- [x] `migrations/000001_init_schema.up/down.sql`: tabel L1–L2 (users, mahasiswa, dosen, blok, komponen_penilaian, blok_prasyarat, blok_dosen, periode_akademik, krs, refresh_tokens) lengkap dengan FK, CHECK, unique, indeks.
 - [ ] `seed/`: 1 admin, 2 dosen, ±15 mahasiswa (status campuran), ±6 blok dengan komponen + prasyarat, 1 periode aktif, beberapa KRS lama (lulus/tidak lulus) untuk menguji aturan.
 - [ ] `internal/apperror` + middleware error: format error JSON seragam (PRD › Rancangan API).
-- [ ] `GET /api/v1/health`.
-- [ ] `backend/Dockerfile` + `docker-compose.yml` (service `db` + `backend`, healthcheck DB).
+- [x] `GET /api/v1/health`.
+- [x] `backend/Dockerfile` + `docker-compose.yml` (service `db` + `backend`, healthcheck DB).
 
 **Selesai jika:** `docker compose up` → `curl localhost:8080/api/v1/health` = 200, tabel dan seed ada di DB. **PR → main.**
 
@@ -124,6 +155,7 @@ Acuan: `docs/PRD.md` (kode F-xx, KRS-xx, A-xx, K-xx merujuk ke sana)
 
 - Fase 0–6 selesai **dan** waktu tersisa ≥ 30 menit dari jadwal → kerjakan L3 versi backend saja di Fase 9 (hitung nilai akhir, huruf, kelulusan, remedial, IPK + test F-19).
 - Terlambat → L3 dilewati, tulis alasannya di README.
+- **Hasil (Senin 13.30):** terlambat, saat itu masih di Fase 1. Checkpoint ini diganti dengan **checkpoint L2** (lihat Revisi jadwal).
 
 ## Fase 7 — Frontend L2 (Sen 12.00–13.30) · F-11
 
@@ -146,9 +178,9 @@ Acuan: `docs/PRD.md` (kode F-xx, KRS-xx, A-xx, K-xx merujuk ke sana)
 ## Fase 9 — Buffer / L3 (Sen 15.00–16.30)
 
 - [ ] **Wajib:** clone ulang repo ke folder baru → salin `.env.example` ke `.env` → `docker compose up` → login 3 akun → jalankan test. Perbaiki yang rusak.
-- [ ] Jika lolos checkpoint: L3 backend (F-14, F-15, F-16 hitung + F-19 test). Update README.
+- [ ] Jika lolos checkpoint L2: L3 backend (F-14, F-15, F-16 hitung + F-19 test). Update README.
 
-## Freeze (Sen 16.30–17.00)
+## Freeze (Sen 23.00–23.30, revisi)
 
 - [ ] Semua PR ter-merge ke `main`, repo **public**.
 - [ ] Kirim link repository. Setelah itu tidak ada commit lagi.

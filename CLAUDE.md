@@ -4,11 +4,11 @@ Instruksi untuk Claude Code di repo ini. Baca sampai habis sebelum mengerjakan a
 
 ## Konteks project
 
-Sistem Akademik Program Studi Kedokteran UDINUS: tes kemampuan programmer, deadline Senin 7 Desember 2026 17.30 WIB.
+Sistem Akademik Program Studi Kedokteran UDINUS: tes kemampuan programmer, deadline Senin 7 Desember 2026 24.00 WIB (target aman 23.30).
 
 Sebelum mengerjakan task, **baca `docs/PRD.md` dan `docs/PLAN.md`**. Kode seperti F-01, KRS-03, A-07, K-04 merujuk ke PRD.
 
-Target: Level 1 + Level 2 selesai dengan rapi. Level 3 hanya jika lolos checkpoint di PLAN. Level 4 tidak dikerjakan.
+Target: Level 1 + Level 2 selesai dengan rapi. Level 3 dan Level 4 opsional (karena keterbatasan waktu): hanya dikerjakan jika lolos checkpoint L2 di PLAN (L2 selesai dan dites manual paling lambat 19.00).
 
 ## Stack
 
